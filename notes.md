@@ -19,6 +19,7 @@ Star Trek: 25th Anniversary
 - Enhanced effects: clouds on Demon World's first screen, and a storm with lightning and thunder on the Trial's first screen.
 - Restored Content: Harry Mudd is lit on the viewscreen.
 - 3D ships: the Bussard collectors turn inward, as in the remastered series (#173).
+- That Old Devil Moon: once the outer door is open, the doorway answers as the doorway, not as the security lock (#168).
 
 Judgment Rites
 - Voids: Ensign Walker is no longer drawn giant when he collapses (#169).

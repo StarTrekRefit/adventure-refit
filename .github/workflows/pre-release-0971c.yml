@@ -14,15 +14,14 @@ jobs:
       - name: Join the pieces and check them
         run: |
           cat ST-Refit-Adventure-0.9.7.1-C-Windows.zip.part0 ST-Refit-Adventure-0.9.7.1-C-Windows.zip.part1 ST-Refit-Adventure-0.9.7.1-C-Windows.zip.part2 > ST-Refit-Adventure-0.9.7.1-C-Windows.zip
-          echo "7c37830575863862" > want
+          echo "530fadb44db4959d" > want
           sha256sum ST-Refit-Adventure-0.9.7.1-C-Windows.zip | cut -c1-16 > got
           cat got
           cmp want got
           ls -l ST-Refit-Adventure-0.9.7.1-C-Windows.zip
-      - name: Publish the pre-release on main
+      - name: Replace the zip and the notes on the pre-release (rebuilt with #168)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create test-0.9.7.1-C ST-Refit-Adventure-0.9.7.1-C-Windows.zip \
-            --repo "$GITHUB_REPOSITORY" --target main --prerelease --latest=false \
-            --title "Test build 0.9.7.1-C (Windows)" --notes-file notes.md
+          gh release upload test-0.9.7.1-C ST-Refit-Adventure-0.9.7.1-C-Windows.zip --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit test-0.9.7.1-C --repo "$GITHUB_REPOSITORY" --notes-file notes.md
