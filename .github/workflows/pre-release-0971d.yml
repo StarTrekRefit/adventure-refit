@@ -1,0 +1,21 @@
+name: Test build 0.9.7.1-D pre-release (one-off)
+on:
+  push:
+    branches: [test-upload-0971d]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: test-upload-0971d
+      - name: Join the pieces and check them
+        run: |
+          cat ST-Refit-Adventure-0.9.7.1-D-Windows.zip.part? > ST-Refit-Adventure-0.9.7.1-D-Windows.zip
+          echo "25d44b2a12d585c5e00f7f20b15bdca034daa0e2cecc06d837425431fbd58e90  ST-Refit-Adventure-0.9.7.1-D-Windows.zip" | sha256sum -c -
+      - name: Make the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create test-0.9.7.1-D ST-Refit-Adventure-0.9.7.1-D-Windows.zip --repo "$GITHUB_REPOSITORY" --target main --title "Test build 0.9.7.1-D (Windows)" --notes-file notes.md --prerelease --latest=false
