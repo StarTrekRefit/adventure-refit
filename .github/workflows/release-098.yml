@@ -18,4 +18,5 @@ jobs:
       - name: Make the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create v0.9.8 ST-Refit-Adventure-0.9.8-Windows.zip ST-Refit-Adventure-0.9.8-Linux.zip ST-Refit-Adventure-0.9.8-macOS.zip --repo "$GITHUB_REPOSITORY" --target main --title "ST Refit: Adventure 0.9.8" --notes-file RELEASE-NOTES.md --latest
+        run: |
+          gh release create v0.9.8 ST-Refit-Adventure-0.9.8-Windows.zip ST-Refit-Adventure-0.9.8-Linux.zip ST-Refit-Adventure-0.9.8-macOS.zip --repo "$GITHUB_REPOSITORY" --target main --title "ST Refit: Adventure 0.9.8" --notes-file RELEASE-NOTES.md --latest
