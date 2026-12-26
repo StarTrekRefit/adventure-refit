@@ -1,0 +1,21 @@
+name: Test build 0.9.8.1-A pre-release (one-off)
+on:
+  push:
+    branches: [test-upload-0981a]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: test-upload-0981a
+      - name: Join the pieces and check them
+        run: |
+          cat ST-Refit-Adventure-0.9.8.1-A-Windows.zip.part? > ST-Refit-Adventure-0.9.8.1-A-Windows.zip
+          sha256sum -c SHA256SUMS.txt
+      - name: Make the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create test-0.9.8.1-A ST-Refit-Adventure-0.9.8.1-A-Windows.zip CHANGELOG.md SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target main --title "Test build 0.9.8.1-A (Windows)" --notes-file CHANGELOG.md --prerelease --latest=false
