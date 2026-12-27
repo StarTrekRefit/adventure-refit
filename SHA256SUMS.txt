@@ -1,0 +1,3 @@
+ed1c3437b7d031599e64e5c2a75d721951e504353b391188ce329144e5cb19fd  ST-Refit-Adventure-0.9.8.1-Linux.zip
+03c39cf84876b49dbb44ae5fea26461862e0a605a4b22d6aadec2a55cddec888  ST-Refit-Adventure-0.9.8.1-Windows.zip
+1d1175a5748c0818273da8a98c53c2de8d247ba00c4c1f88df951ce4e8a972e3  ST-Refit-Adventure-0.9.8.1-macOS.zip
