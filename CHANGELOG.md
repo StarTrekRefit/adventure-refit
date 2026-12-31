@@ -30,6 +30,7 @@ The launcher shows the base version 0.9.8.1. Please say **build 0.9.8.2-G** in r
 
 ### Launcher
 
+- **Create new language...:** new at the end of the language list, top right. It writes the text of the game you picked to a table (.csv) you can translate and play with.
 - **Graphics card use:** the launcher had no frame limit. It now stops at 60 a second, or 20 behind another program, and draws its stars with less work. If it kept your card busy, please compare. The games aren't limited.
 - **Stars:** they vanished after you switched on CRT monitor in the launcher's Settings. They now stay, and there are fewer with Pixel-style effects.
 - **GOG's Mac versions:** voices weren't found if you added the app itself. That's fixed, but this build is Windows only, so it can't be tried on a Mac yet.
